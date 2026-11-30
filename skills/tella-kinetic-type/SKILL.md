@@ -24,7 +24,7 @@ Pick one or two that suit the video:
 
 When type opens the video, the first frame is its thumbnail and the frame viewers decide on: put the opening title on screen whole at 0 ms with no intro (it may leave with an outro), rather than revealing it word by word over an empty first frame.
 
-Use Tella Motion only for what overlays can't do, such as mixed colours in one line or type that grows out of a shape.
+A text overlay suits a plain line. Tella Motion makes type more interesting (mixed colours in one line, a weight shift, type that grows out of a shape, an icon or a line drawn with it), so prefer it for the lines that matter most.
 
 ## Moves
 
