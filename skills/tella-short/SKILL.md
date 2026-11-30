@@ -27,16 +27,16 @@ Hold the length the user picked: drop lines to fit rather than run over. If the 
 ## Workflow
 
 1. **Read the video.** `get_video`, `get_timeline`, and `get_transcript` for each clip (in windows for long clips). `get_filmstrip` over the whole video shows what is on screen and where screen recordings, demos and results are.
-2. **Find the segments.** Find self-contained ideas that open on a line that works as a hook, build, and end on a payoff or takeaway. A long video usually holds several; keep the strongest two or three for the form. A segment can be one stretch, or a few stretches of the same thought when the middle wanders. Start and end on whole sentences. Write each one's hook headline (see The hook).
+2. **Find the segments.** Find self-contained ideas that open on a line that works as a hook, build, and end on a payoff or takeaway. A long video usually holds several; keep the strongest two or three for the form. A segment can be one stretch, or a few stretches of the same thought when the middle wanders. Start and end on whole sentences, and end each stretch where the speaker pauses before the next word: where they run straight on into a line you drop, the cut has no quiet spot and clips a word. Write each one's hook headline (see The hook).
 3. **Ask the form** (see Scope).
-4. **Plan the Short** with the rules below: the segment, its hook headline, and one line per shot with the stressed word it changes on, the layout and what is on screen, plus the B-roll sources. Write each shot against its words, not its times: the times move once the copy is tightened.
+4. **Plan the Short** with the rules below: the segment, its hook headline, and one line per shot with the stressed word it changes on, the layout and what is on screen, plus the B-roll sources and the motion graphics. Write each shot against its words, not its times: the times move once the copy is tightened.
 5. **Make the copy.** `duplicate_video` with `startTime` and `endTime` (seconds on the video timeline, or `chapterIndex` for a chapter) and a name such as "<title> (Short)". For a segment made of several stretches, duplicate the span that covers them and cut the parts in between with `cut_clip_by_transcript`. Do every later step on the copy.
 6. **Tighten it.** Run the `tella-auto-cut` skill on the copy with the `fast` silence mode, so mistakes, fillers and pauses go and the seams get checked. Then cut whatever the plan drops, and lines that make it run over the length, with `cut_clip_by_transcript`. Keep the `seams` the last cut calls return. Re-read the transcript after the last cut: every later time comes from it.
 7. **Set the size.** `update_video` with the platform's `dimensions`. This remaps every layout, so run `list_layouts` and `get_filmstrip` on each clip before laying it out.
 8. **Captions**, if on. Turn them on with `update_video` (`captionsEnabled: true`, `subtitlesEnabled: true`, `captionGrouping: "chunked"`, `captionLinesPerBlock` 1 or 2). If the user has a saved subtitle preset in `list_subtitle_presets`, apply it with `apply_subtitle_preset`. Place them with `captionPosition` (see Captions below). Fix misspelled names and terms in the transcript with `update_transcript_words`, since captions show its text.
 9. **Music**, if on. `list_library` with `scope: "default"` and `type: "music"`, pick a calm instrumental track that suits the tone, and `set_background_music` with its `presetId` and `volume` about 0.1, so it sits well under the voice.
 10. **Lay it out** shot by shot from the plan, using the rules below and the layout mechanics of the `tella-auto-layouts` skill (which tools, keeping the camera style, transitions). Add the B-roll with `add_layout` and `media`.
-11. **Add text**, following `tella-motion-design`: the hook headline (see The first frame) with `tella-kinetic-type`, a number the speaker says with `tella-data-callouts`. Keep it sparse: captions already carry the words.
+11. **Add graphics**, following `tella-motion-design` and the skill for each graphic: the hook headline (see The first frame) with `tella-kinetic-type`, then the motion graphics from the plan (see The speaker and the visuals).
 12. **Check it** (see Check below) and fix what fails, before you reply.
 13. **Report** a link to the copy, its length against the length asked for, the segment it came from, the music track, one line per shot with why it is there (the stressed word or the cut join it sits on), and what the user should listen to.
 
@@ -53,7 +53,7 @@ Frame 0 is the thumbnail in the feed and the frame a viewer decides on, so compo
 ### The hook
 
 - The first words are the hook: the most surprising claim, the result, or the question the Short answers. Move a stronger line to the front by starting the segment there; don't open on a greeting, a name or "so, today".
-- Write the on-screen hook as a headline: a claim or a promise in a few words, such as "Your docs belong in GitHub", not a line copied from the transcript. The captions already carry the spoken words. Every claim in it is one the speaker makes.
+- The on-screen hook can be the opening line itself, a few words that sum it up, or the question the Short answers; pick what reads strongest with the sound off. Keep every claim in it one the speaker makes.
 - The first 3 seconds must make sense with the sound off: the speaker's face and the headline, plus captions.
 - The hook raises one question, and the Short answers it before it ends. Cut a segment that never pays off.
 - End on the speaker with the takeaway. Where it fits, bring back the opening visual so the Short comes full circle. Don't end on "thanks for watching" or a long outro.
@@ -74,6 +74,7 @@ The "few changes per minute" guidance in `tella-auto-layouts` is for long videos
 - Keep the speaker on screen for at least half the Short: people stay for a face. End each full-screen B-roll shot within about 3.5 seconds.
 - Shots, in the order to reach for them: the speaker full frame; a punch-in for emphasis (`fullscreen` with `style: stretch` on a camera clip, `camera-only` with `punchIn: true` on a screen-and-camera clip); a split with the visual on top and the speaker below; B-roll full frame while the speaker keeps talking. The `add_layout` schema lists which kinds each clip's `layoutSceneType` accepts.
 - A visual shows what the words don't: the product doing the thing, the result, the proof. Find it in this order: the recording itself (`media: {type: "recording", startTimeMs}` plays the clip's own screen recording from that moment); the user's library (`list_library`); the product's official pages and demos (`import_from_url`, with `scroll: true` for a page); and only then, if the user turned on generated B-roll, `generate_video`. Only use media the user has the right to use.
+- A motion graphic is the other way to show what the words don't, and the main one on a talking head with no screen recording or B-roll: a number the speaker says as a data callout (`tella-data-callouts`), a list or steps counted off as kinetic type (`tella-kinetic-type`), a process or a before and after as a diagram (`tella-explainer-graphics`), a product or a name as a title card (`tella-title-cards`). Plan one for each such line, often two to four in a Short, built in Tella Motion as an overlay or a B-roll layout when the tools are there. A graphic arriving on a stressed word is also a beat, so it can take the place of a punch-in. It shows what the line means, not the words the captions already show.
 - Everything off the speaker moves. Never leave a still image or a static page as B-roll: record a page scrolling, use a video, or give an image a slow `add_zoom` (`manualZoom`) across its shot.
 - Text on screen must be readable on a phone at a glance. When UI is too small, zoom into one whole card or field rather than cropping text at the edges.
 - Never put a graphic, card or B-roll bubble over the speaker's face. Never show a video that has its own captions under this Short's captions.
@@ -96,7 +97,7 @@ Look at the finished copy as the viewer will, then answer each of these yes or n
 7. Do the captions stay clear of the face, the app's bottom area and the text in a split's top panel?
 8. Is all text and UI on screen readable at phone size, with nothing cut off at a frame edge, and does every off-camera shot move?
 9. Is every number on screen one the speaker said or the source shows, and every logo from an official file?
-10. Is the face clear of every graphic, and is there no captioned video under the captions?
+10. Does each motion graphic land on its word and show something the captions don't? Is the face clear of every graphic, and is there no captioned video under the captions?
 11. Does the Short answer the question its hook raises, and end on the speaker?
 12. Was every generated asset one the user turned on?
 
