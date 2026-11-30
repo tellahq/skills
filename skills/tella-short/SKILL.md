@@ -18,6 +18,7 @@ Read the video and find the candidate segments first, then ask once, before the 
 - the one takeaway: the two or three strongest segments you found, each shown as its hook headline, your best first;
 - captions on or off (on);
 - quiet background music on or off (on);
+- animated graphics on or off (on): the motion graphics your plan gives the Short's numbers, lists, steps and names (see The speaker and the visuals);
 - generated B-roll on or off (off: it costs AI Credits).
 
 Whatever the user already said (a time range, a chapter, a length, a platform, a style) wins over everything below and gets no field. After the form, build the whole Short without asking again; the user can ask for changes.
@@ -99,7 +100,7 @@ Look at the finished copy as the viewer will, then answer each of these yes or n
 9. Is every number on screen one the speaker said or the source shows, and every logo from an official file?
 10. Does each motion graphic land on its word and show something the captions don't? Is the face clear of every graphic, and is there no captioned video under the captions?
 11. Does the Short answer the question its hook raises, and end on the speaker?
-12. Was every generated asset one the user turned on?
+12. Was every generated asset one the user turned on? With animated graphics on, does each line the plan gave a graphic have its Tella Motion graphic?
 
 After a fix, check that range again. If a write's outcome is unclear, read the state back before retrying, and never add the same layout or overlay twice.
 
