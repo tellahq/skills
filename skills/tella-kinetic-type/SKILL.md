@@ -22,6 +22,8 @@ Pick one or two that suit the video:
 - **Titles behind the presenter**: big words behind a speaker who fills the frame (`depth: "behind_presenter"`); check that the key letters aren't all hidden.
 - **Hook**: a short full-frame type sequence over the opening line, as Tella Motion b-roll, so the speaker's voice carries it.
 
+When type opens the video, the first frame is its thumbnail and the frame viewers decide on: put the opening title on screen whole at 0 ms with no intro (it may leave with an outro), rather than revealing it word by word over an empty first frame.
+
 Use Tella Motion only for what overlays can't do, such as mixed colours in one line or type that grows out of a shape.
 
 ## Moves
