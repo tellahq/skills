@@ -11,7 +11,7 @@ This skill needs the Tella MCP. If tools such as `get_timeline` are missing, fol
 
 ## Tools
 
-Use text overlays first: they work without Tella Motion and stay editable like any text. Use highlights to point at UI in a screen recording. Use a Tella Motion document (an overlay, or b-roll through `add_layout` with Tella Motion `media`) when a graphic is more than a line of type: several elements moving together (a diagram, a chart, a list with icons), type with shapes or an icon, or a move text overlays can't make. Add a Tella Motion clip only when the user asks, since it changes the video's length. If the Tella Motion tools are missing, say so and do what the rest can.
+Tella Motion usually looks better than a text overlay: a graphic built there can count up, draw on, bring in an icon or a shape and move it with the type, where a text overlay only fades or slides its words in. So build the graphics a viewer should notice (a hook, a number, a list, a name, a step) in Tella Motion, and keep text overlays for plain labels, for lines that only need to be read, and for when the Tella Motion tools are missing. Use highlights to point at UI in a screen recording. Make a Tella Motion graphic with `create_motion_document`, build it with `apply_motion_editor_commands`, and place it as an overlay (`add_overlay`) or b-roll (`add_layout`), each with `media: {type: "motion", documentId}`. The document plays live, so later edits to it show in place. Add a Tella Motion clip only when the user asks, since it changes the video's length. If the Tella Motion tools are missing, say so and do what the rest can.
 
 ## A request for the whole video
 
