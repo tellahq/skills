@@ -68,7 +68,7 @@ Tighten a Tella video in one go: cut recording mistakes, filler words and silent
 
 ### `tella-short`
 
-Turn a video into a vertical Short, Reel or TikTok: pick its strongest 15 to 60 seconds, make a trimmed 9:16 copy, tighten it, add captions, and lay it out at Shorts pace with a hook up front, B-roll that moves and the speaker on screen. It shows a scene-by-scene plan first.
+Turn a video into a short social video (a Short, Reel or TikTok, or an Instagram, LinkedIn or X post): it asks once up front for the platform, length, takeaway, captions and music, then picks the strongest part, makes a trimmed copy at the platform's size, tightens it, adds captions, a headline hook and quiet music, lays it out at Shorts pace with framing changes on the cuts and stressed words, and checks the finished video.
 
 > Example prompt: `/tella-short Make a Short from the best part of my latest video`
 

@@ -55,6 +55,8 @@ Useful changes, in the MCP's vocabulary (the `add_layout` schema lists what each
 - **Bubble size accent** (the same `camera-bubble` at size L, then back to the base): commentary or a reaction while the screen still matters.
 - **Split or presenter** (`side-by-side`, `tv-presenter`): a stretch where both the speaker and a slide or page matter. Avoid them for small text or code.
 
+Put each change on the word it is for: a stressed word (a number, a name, the payoff of the sentence), not the first word of the phrase. A change within about 400 ms of a cut join but not on it plays as two jumps in a row: put it exactly on the join (the playback time where the kept words on either side of the cut meet; a cut tool's `seams` entry gives it as `timeMs`) or move it off. On a camera-only clip (a talking head), the joins are the best places for punch-ins and returns, since a change there hides the jump cut.
+
 Where a usable favorite does the same job as one of these (a screen-led favorite for screen focus, a camera-led one for a cutaway), prefer the favorite.
 
 The opening: if the first sentence greets or sets up without needing the screen, a short camera opening works well. If it already refers to something on screen, the screen must be visible from the first frame.
@@ -71,9 +73,9 @@ Put the camera on the side the speaker faces away from, so they look toward the 
 
 - Use `hardCut` between fundamentally different full-frame shots (screen-only to camera-only and back), and into a short camera cutaway.
 - Use `spring` for bubble size changes, split and presenter changes, and a gradual push into a punch-in.
-- A punch-in can `hardCut` for a quick, decisive beat, or `spring` when the same thought builds.
+- A punch-in can `hardCut` for a quick, decisive beat, or `spring` when the same thought builds. On a talking head, cut both ways: `hardCut` in and `hardCut` back out. A spring zoom back out after every punch-in looks like zooming in and out for no reason.
 
-A change exits with the `transitionStyle` of the layout that follows it, often a base section (`followsBase: true`). After a full-frame camera change, check that layout in `list_layouts` and set it to `hardCut` with `update_layout` when the return to the screen would otherwise animate.
+A change exits with the `transitionStyle` of the layout that follows it, often a base section (`followsBase: true`). After a full-frame camera change or a talking-head punch-in, check that layout in `list_layouts` and set it to `hardCut` with `update_layout` when the return would otherwise animate.
 
 ## If something goes wrong
 
