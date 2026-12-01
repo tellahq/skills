@@ -23,16 +23,16 @@ Read the video and find the candidate segments first, then ask once, before the 
 
 Whatever the user already said (a time range, a chapter, a length, a platform, a style) wins over everything below and gets no field. After the form, build the whole Short without asking again; the user can ask for changes.
 
-Hold the length the user picked: drop lines to fit rather than run over. If the finished copy is still more than about 10% over, say so in the report with its length.
+The length is a guide, not a limit. Get as close to it as you can without making the Short worse: to fit, cut from the middle (retakes, side remarks, a long explanation shortened to its point), never the hook or the closing line. When the Short needs a few more seconds to land, run over and say so in the report with its length.
 
 ## Workflow
 
 1. **Read the video.** `get_video`, `get_timeline`, and `get_transcript` for each clip (in windows for long clips). `get_filmstrip` over the whole video shows what is on screen and where screen recordings, demos and results are.
-2. **Find the segments.** Find self-contained ideas that open on a line that works as a hook, build, and end on a payoff or takeaway. A long video usually holds several; keep the strongest two or three for the form. A segment can be one stretch, or a few stretches of the same thought when the middle wanders. Start and end on whole sentences, and end each stretch where the speaker pauses before the next word: where they run straight on into a line you drop, the cut has no quiet spot and clips a word. Write each one's hook headline (see The hook).
+2. **Find the segments.** Find self-contained ideas that open on a line that works as a hook, build, and end on a payoff or takeaway. A long video usually holds several; keep the strongest two or three for the form. A segment can be one stretch, or a few stretches of the same thought when the middle wanders. Count the closing line as part of the segment: the takeaway, or a short call to action the speaker says, such as "follow for part 2". Start and end on whole sentences, and end each stretch where the speaker pauses before the next word: where they run straight on into a line you drop, the cut has no quiet spot and clips a word. Write each one's hook headline (see The hook).
 3. **Ask the form** (see Scope).
 4. **Plan the Short** with the rules below: the segment, its hook headline, and one line per shot with the stressed word it changes on, the layout and what is on screen, plus the B-roll sources and the motion graphics. Write each shot against its words, not its times: the times move once the copy is tightened.
 5. **Make the copy.** `duplicate_video` with `startTime` and `endTime` (seconds on the video timeline, or `chapterIndex` for a chapter) and a name such as "<title> (Short)". For a segment made of several stretches, duplicate the span that covers them and cut the parts in between with `cut_clip_by_transcript`. Do every later step on the copy.
-6. **Tighten it.** Run the `tella-auto-cut` skill on the copy with the `fast` silence mode, so mistakes, fillers and pauses go and the seams get checked. Then cut whatever the plan drops, and lines that make it run over the length, with `cut_clip_by_transcript`. Keep the `seams` the last cut calls return. Where a clipped seam names words in `trimToPauseBefore` or `trimToPauseAfter`, cut them if the line still says the same without them (a leading "And", "So" or "But" usually does), in one `cut_clip_by_transcript` call; otherwise keep the join and put a framing change on it. Re-read the transcript after the last cut: every later time comes from it.
+6. **Tighten it.** Run the `tella-auto-cut` skill on the copy with the `fast` silence mode, so mistakes, fillers and pauses go and the seams get checked. Its final pass keeps 120 ms after the last word; keep about 0.8 s after the closing line's last word instead, and start any later cut of what follows it there too, since a cut can't give the tail back. Then cut whatever the plan drops, and lines from the middle that make it run long, with `cut_clip_by_transcript`. Keep the `seams` the last cut calls return. Where a clipped seam names words in `trimToPauseBefore` or `trimToPauseAfter`, cut them if the line still says the same without them (a leading "And", "So" or "But" usually does), in one `cut_clip_by_transcript` call; otherwise keep the join and put a framing change on it. Re-read the transcript after the last cut: every later time comes from it.
 7. **Set the size.** `update_video` with the platform's `dimensions`. This remaps every layout, so run `list_layouts` and `get_filmstrip` on each clip before laying it out.
 8. **Captions**, if on. Turn them on with `update_video` (`captionsEnabled: true`, `subtitlesEnabled: true`, `captionGrouping: "chunked"`, `captionLinesPerBlock` 1 or 2). If the user has a saved subtitle preset in `list_subtitle_presets`, apply it with `apply_subtitle_preset`. Place them with `captionPosition` (see Captions below). Fix misspelled names and terms in the transcript with `update_transcript_words`, since captions show its text.
 9. **Music**, if on. `list_library` with `scope: "default"` and `type: "music"`, pick a calm instrumental track that suits the tone, and `set_background_music` with its `presetId` and `volume` about 0.1, so it sits well under the voice.
@@ -57,7 +57,8 @@ Frame 0 is the thumbnail in the feed and the frame a viewer decides on, so compo
 - The on-screen hook can be the opening line itself, a few words that sum it up, or the question the Short answers; pick what reads strongest with the sound off. Keep every claim in it one the speaker makes.
 - The first 3 seconds must make sense with the sound off: the speaker's face and the headline, plus captions.
 - The hook raises one question, and the Short answers it before it ends. Cut a segment that never pays off.
-- End on the speaker with the takeaway. Where it fits, bring back the opening visual so the Short comes full circle. Don't end on "thanks for watching" or a long outro.
+- End on the speaker saying the closing line: the takeaway, or a short call to action they say, such as "follow for part 2". A Short that stops on the last item of a list feels cut off. Where it fits, bring back the opening visual so the Short comes full circle. Leave out "thanks for watching" and long sign-offs.
+- Let the last word breathe: end the copy about 0.7 to 1 second after it, on the speaker; step 6 keeps that tail through the cuts, and the music fades out by itself over the last 2 seconds. Take the last graphic off before the end, or replace it with an end card, so the final frame doesn't belong to the middle of the Short.
 
 ### Pace and framing
 
@@ -89,7 +90,7 @@ On a phone, the bottom fifth of the frame sits under the app's buttons, the acco
 
 Look at the finished copy as the viewer will, then answer each of these yes or no, and fix any no:
 
-1. **The whole Short.** `get_video_preview` over the whole copy in 30-second pieces (its maximum): download them, look at frames across each and listen to the audio (`describe_audio` in the Tella editor). Does it play through with no blank, frozen, stretched or wrongly framed frame, no clipped word, and the music under the voice? Is the length within about 10% of what the user picked?
+1. **The whole Short.** `get_video_preview` over the whole copy in 30-second pieces (its maximum): download them, look at frames across each and listen to the audio (`describe_audio` in the Tella editor). Does it play through with no blank, frozen, stretched or wrongly framed frame, no clipped word, and the music under the voice? Is the length close to what the user picked, without a line the Short needs cut to get there?
 2. **Frame 0.** `get_video_frame` at 0 ms. Is the headline there whole, and does the speaker face the camera?
 3. **The opening.** `get_filmstrip` with `timesMs` every 250 ms over the first 3 seconds. Does the hook land, and does it read with the sound off?
 4. **Every join.** For each cut join and each remaining `seams` entry: is there a framing change exactly on it, and no other change within 400 ms? Did you listen to each seam with an issue in the preview?
@@ -99,7 +100,7 @@ Look at the finished copy as the viewer will, then answer each of these yes or n
 8. Is all text and UI on screen readable at phone size, with nothing cut off at a frame edge, and does every off-camera shot move?
 9. Is every number on screen one the speaker said or the source shows, and every logo from an official file?
 10. Does each motion graphic land on its word, show something the captions don't, and move as more than a fade? Is the face clear of every graphic, and is there no captioned video under the captions?
-11. Does the Short answer the question its hook raises, and end on the speaker?
+11. Does the Short answer the question its hook raises and end on the speaker saying its closing line, with about a second after the last word and no graphic left over from the middle? If not, put the closing line back, even when that runs over the length. To get back a closing line or tail that a cut took, restore the cuts with `update_clip` as `tella-auto-cut` describes (Restoring) and redo the cuts after it.
 12. Was every generated asset one the user turned on? With animated graphics on, does each line the plan gave a graphic have its Tella Motion graphic?
 
 After a fix, check that range again. If a write's outcome is unclear, read the state back before retrying, and never add the same layout or overlay twice.
