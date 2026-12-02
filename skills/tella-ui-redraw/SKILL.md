@@ -15,7 +15,7 @@ Every piece that claims to be the product comes from it: a frame of the user's r
 
 ## Rebuild
 
-- **The hero piece** in full, with its real text: the panel, card, field or chart the action happens in, at 1.5 to 2× its size in the product, so text is at least about 26 px tall at 1080p.
+- **The hero piece** in full, with its real text: the panel, card, field or chart the action happens in, at 1.5 to 2× its size in the product, so text is at least 1/40 of the frame's height tall (27 px in a 1920×1080 video, 48 px in a 1080×1920 one).
 - **The context** as quiet shapes in the product's colours (window, sidebar, header) with only the labels that place the viewer, or the real screenshot behind, dimmed.
 - **Nothing else.**
 

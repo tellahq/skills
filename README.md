@@ -90,6 +90,12 @@ Make a launch, promo or feature video: it asks what's launching and what materia
 
 > Example prompt: `/tella-launch-video Turn my recording into a launch video for our landing page`
 
+### `tella-anti-slop`
+
+The defaults that make an edit look machine-made (the same scaffold on every graphic, micro labels, glow blobs, placeholder UI, glyph icons, stock-footage B-roll prompts, headline clichés) and what to do instead. The other skills that put things on screen follow it.
+
+> Example prompt: `/tella-anti-slop Check the graphics in my latest video for anything that looks machine-made`
+
 ### `tella-motion-design`
 
 The shared rules the motion graphics skills below follow: one look per video (typeface, palette, easing, timing), graphics timed to the spoken word, reading limits, clichés to avoid, which Tella tool builds which graphic, and checking the result frame by frame.

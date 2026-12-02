@@ -7,6 +7,8 @@ description: The shared rules for motion graphics in a Tella video, used through
 
 Graphics in a Tella video serve someone talking or showing their screen. A good graphic lands on the word it illustrates, says less than the speaker, stays long enough to read, and gets out of the way. Restraint looks designed; effects look like a template.
 
+Everything here goes with the `tella-anti-slop` skill, the list of defaults that make graphics look machine-made: avoid every one of them.
+
 This skill needs the Tella MCP. If tools such as `get_timeline` are missing, follow the connection steps in the `tella` skill first.
 
 ## Tools
@@ -43,7 +45,7 @@ Put graphics in the empty part of the frame, clear of the whole person (head, sh
 2. Show a short plan, one row per graphic with its time, words and placement, then build it without asking again; the user can undo or ask for changes.
 3. Build the first graphic of each kind, check it, then make the others from it (the same fields or a saved text preset; `duplicate_motion_document` for Tella Motion) instead of rebuilding each one.
 4. Check every graphic with `get_clip_frame`, then read the overlays back against the transcript: on its words, readable, not overlapping, nothing covered, every name and number right. Then measure:
-   - each line stays at least 0.3 s a word plus 0.5 s, and its text is at least about 28 px tall at 1080p;
+   - each line stays at least 0.3 s a word plus 0.5 s, and its text is at least 1/40 of the frame's height tall (27 px in a 1920×1080 video, 48 px in a 1080×1920 one);
    - `get_filmstrip` at -0.2, -0.1, 0, +0.1 and +0.2 s around every cut and every graphic's entry and exit: no blank, white or black frame, nothing half-built or jumping. Overlay and b-roll times are on their clip's timeline; add the clip's start for video-wide tools.
 
    Fix everything that is wrong, unreadable or broken before reporting; mention smaller polish.

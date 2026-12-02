@@ -1,0 +1,4 @@
+interface:
+  display_name: "Anti-slop"
+  short_description: "Keep edits from looking machine-made"
+  default_prompt: "Use $tella-anti-slop to check the graphics in my latest Tella video for anything that looks machine-made."
