@@ -1,6 +1,6 @@
 ---
 name: tella-launch-video
-description: Make a launch, promo or feature announcement video in Tella through the Tella MCP. Asks what is launching and what material exists, picks a launch shape (founder to camera with product graphics, product walkthrough, music-only trailer, vertical feature drop), plans it, then cuts, lays out, shows the product, adds proof, music and an end card, and checks every frame. Use when asked for a launch video, product video, promo, trailer, teaser, feature announcement or a video for a landing page or launch post.
+description: Make a launch, promo or feature announcement video in Tella through the Tella MCP. Asks what is launching and what material exists, picks a launch shape (founder to camera with product graphics, product walkthrough, music-only trailer, vertical feature drop), plans it, then cuts, lays out, shows the product, adds proof, music and an end card, and checks every frame. Use when asked for a launch video, product video, promo, trailer, teaser, feature announcement or a video for a landing page or launch post. Not for a video covering several releases (tella-changelog-video), a Short cut from an existing video (tella-short), or a plan or script on its own (tella-plan-video).
 ---
 
 # Make a launch video in Tella

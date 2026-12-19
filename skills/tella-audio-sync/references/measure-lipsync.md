@@ -3,7 +3,7 @@
 The lip-sync measurement script for the `tella-audio-sync` skill. Write it to a file before running it, exactly as below, with:
 
 ```sh
-awk '/^```python$/{f=1;next} /^```$/{f=0} f' <this skill's folder>/references/measure-lipsync.md > /tmp/lipsync/measure_lipsync.py
+awk '/^```python$/{f=1;next} /^```$/{f=0} f' <this skill's folder>/references/measure-lipsync.md > ~/.cache/tella-audio-sync/measure_lipsync.py
 ```
 
 ```python
@@ -15,8 +15,10 @@ Each file is a short video with sound in which the speaker's face is visible
 (an mp4 of the camera source from get_source_thumbnail). Prints one JSON
 object: voiceLateMs (positive: the voice is heard after the lips move),
 confident, and per-file details. Needs ffmpeg, ffprobe, Python 3.11+ and
-`pip install mediapipe==1.2.2 scipy==1.16.3 numpy==2.3.5`; downloads version 1
-of MediaPipe's face landmark model (4 MB) on first use and checks its SHA-256.
+`pip install --require-hashes -r requirements.txt` (mediapipe 1.2.2, scipy
+1.16.3, numpy 2.3.5 and their dependencies, pinned with hashes); downloads
+version 1 of MediaPipe's face landmark model (4 MB) on first use and checks
+its SHA-256.
 
 Method: when a word starts with p, b or m, or after a closed-mouth pause, the
 lips part and the voice starts at the same instant. The script finds every

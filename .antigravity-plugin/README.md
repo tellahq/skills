@@ -21,7 +21,7 @@ Or describe what you want and the agent picks the skill. The motion graphics ski
 
 ## What it connects to
 
-One remote MCP server, `tella`, at `https://api.tella.com/mcp` (Streamable HTTP, OAuth with your Tella account). There are no hooks, rules, agents or local servers. One skill, `tella-audio-sync`, includes a Python script, kept as text in the skill's Markdown, that the agent writes out and runs on your machine when you ask it to fix lip sync: it installs `mediapipe` 1.2.2, `scipy` 1.16.3 and `numpy` 2.3.5 from PyPI and downloads version 1 of MediaPipe's face landmark model from Google, checked against its SHA-256 before use. Every other skill is instructions only.
+One remote MCP server, `tella`, at `https://api.tella.com/mcp` (Streamable HTTP, OAuth with your Tella account). There are no hooks, rules, agents or local servers. One skill, `tella-audio-sync`, includes a Python script, kept as text in the skill's Markdown, that the agent writes out and runs on your machine when you ask it to fix lip sync: the first time, after you confirm, it creates a Python environment in `~/.cache/tella-audio-sync/`, installs `mediapipe` 1.2.2, `scipy` 1.16.3 and `numpy` 2.3.5 from PyPI with every dependency pinned to a SHA-256 hash, and downloads version 1 of MediaPipe's face landmark model from Google, checked against its SHA-256 before use. Every other skill is instructions only.
 
 When the agent calls a Tella tool, the tool's inputs (such as a video or clip id, a time range, overlay text or a script) go to Tella, and Tella returns data from the videos your account can open. Edits change your videos in Tella. Nothing is sent anywhere else. Tella handles that data under its [privacy policy](https://www.tella.com/legal/privacy-policy).
 

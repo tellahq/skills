@@ -1,6 +1,6 @@
 ---
 name: tella-transitions
-description: Choose and build transitions in a Tella video through the Tella MCP, using the editor's clip, layout, zoom and overlay transitions, and transitions built in Tella Motion that come from something on screen (zoom through an object, an object growing into the next shot, a mask wipe, a match cut, a whip, a colour flood), timed to the cut and checked for flash frames. Use when asked for transitions, smoother or more dynamic cuts, scene changes, or to fix a jump or flash at a cut. Built transitions need the Tella Motion tools, which are in beta and not available in every workspace.
+description: Choose and build transitions in a Tella video through the Tella MCP, using the editor's clip, layout, zoom and overlay transitions, and transitions built in Tella Motion that come from something on screen (zoom through an object, an object growing into the next shot, a mask wipe, a match cut, a whip, a colour flood), timed to the cut and checked for flash frames. Use when asked for transitions, smoother or more dynamic cuts, scene changes, or to fix a jump or flash at a cut. Built transitions need the Tella Motion tools, which are in beta and not available in every workspace. Not for zooms or punch-ins within a shot (tella-camera-moves) or for choosing a clip's layouts (tella-auto-layouts).
 ---
 
 # Transitions in a Tella video

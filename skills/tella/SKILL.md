@@ -1,6 +1,6 @@
 ---
 name: tella
-description: Analyze, edit, and visually verify Tella videos through the Tella MCP. Use for understanding a Tella video or improving it with trims, layouts, overlays, and related timeline edits.
+description: Analyze, edit, and visually verify Tella videos through the Tella MCP. Use for understanding a Tella video or improving it with trims, layouts, overlays, and related timeline edits. Not for videos outside Tella or editing in other tools; for a specific job such as removing mistakes, auto cuts, layouts, Shorts or motion graphics, use that job's own tella- skill.
 ---
 
 # Tella Video Editor
@@ -17,6 +17,8 @@ This skill drives Tella through its MCP server at `https://api.tella.com/mcp` (S
 - Cursor: install the Tella plugin, or add `"tella": { "url": "https://api.tella.com/mcp" }` under `mcpServers` in `~/.cursor/mcp.json`
 - Claude Desktop: add an `mcpServers` entry that runs `npx mcp-remote https://api.tella.com/mcp`
 - Anything else: any Streamable HTTP MCP client; a personal API key (`tella_pk_…`, created at Settings → API Keys in Tella) works as the bearer token
+
+Each of these changes the user's MCP client setup, so ask the user before running any of them. The Tella plugins for Claude, Cursor and Antigravity already include the server (Antigravity through the plugin's `mcp_config.json`), so with a plugin installed, sign in rather than adding it again.
 
 The first connection opens Tella in the browser to sign in and pick a workspace. The full tool reference is at https://www.tella.com/docs/mcp-server.
 

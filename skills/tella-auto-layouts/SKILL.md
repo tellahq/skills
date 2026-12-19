@@ -11,9 +11,9 @@ This skill needs the Tella MCP. If tools such as `get_timeline` are missing, fol
 
 ## Scope
 
-Auto layouts is a direct action: apply the layouts, then report what you did. Don't ask for approval first; the user can undo or ask for changes. Ask only when you can't tell which clip is meant.
+Auto layouts is a direct action: apply the layouts, then report what you did. Don't ask for approval first for layout changes; the user can undo or ask for changes. Ask when you can't tell which clip is meant, and always ask before generating b-roll (see below).
 
-It replaces the clip's existing layout changes. Keep layouts that carry b-roll `media` and plan around them. Don't change cuts, zooms, overlays or captions. Add generated b-roll (`generate_image`, then `add_layout` with `media`) only when the user asks for b-roll.
+It replaces the clip's existing layout changes. Keep layouts that carry b-roll `media` and plan around them. Don't change cuts, zooms, overlays or captions. Add generated b-roll (`generate_image`, then `add_layout` with `media`) only when the user asks for b-roll. Before calling `generate_image`, tell the user that generated b-roll spends paid AI Credits, which can't be given back, list the images you plan to generate, and wait for explicit confirmation.
 
 If the user names a style (product demo, tutorial, presentation, intro/outro only) or gives instructions, those win over everything below.
 

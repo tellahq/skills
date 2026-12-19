@@ -1,6 +1,6 @@
 ---
 name: tella-camera-moves
-description: Move the camera in a Tella video with purpose through the Tella MCP, using zooms into screen recordings (fixed or following the cursor), punch-ins on the speaker, slow zooms on stills, and camera moves inside Tella Motion shots (push in, pull back to reveal, pan between parts, focus pulls), each with a reason and a hold. Use when asked for zooms, punch-ins, camera movement, a Ken Burns move, or to make a static shot or a screen recording more dynamic.
+description: Move the camera in a Tella video with purpose through the Tella MCP, using zooms into screen recordings (fixed or following the cursor), punch-ins on the speaker, slow zooms on stills, and camera moves inside Tella Motion shots (push in, pull back to reveal, pan between parts, focus pulls), each with a reason and a hold. Use when asked for zooms, punch-ins, camera movement, a Ken Burns move, or to make a static shot or a screen recording more dynamic. Not for transitions between shots (tella-transitions) or for changing which layout a clip shows (tella-auto-layouts).
 ---
 
 # Camera moves

@@ -1,6 +1,6 @@
 ---
 name: tella-carousels
-description: Show several images, screens or clips as a carousel in Tella Motion, through the Tella MCP, with cards riding one path (a ring, an arc, a row or a stack) driven by one curve, depth from scale, blur and dimming, and the card that matters landing front and centre on its word. Use when asked for a carousel, a gallery, a showcase of several screens, products, photos or testimonials, or b-roll that shows many things at once. Builds on tella-motion-design. Needs the Tella Motion tools, which are in beta and not available in every workspace.
+description: Show several images, screens or clips as a carousel in Tella Motion, through the Tella MCP, with cards riding one path (a ring, an arc, a row or a stack) driven by one curve, depth from scale, blur and dimming, and the card that matters landing front and centre on its word. Use when asked for a carousel, a gallery, a showcase of several screens, products, photos or testimonials, or b-roll that shows many things at once. Builds on tella-motion-design. Needs the Tella Motion tools, which are in beta and not available in every workspace. Not for a single image or screen (tella-ui-parallax or tella-camera-moves) or a diagram that explains a process (tella-explainer-graphics).
 ---
 
 # Carousels in Tella Motion

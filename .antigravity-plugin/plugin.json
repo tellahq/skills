@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "tella",
   "displayName": "Tella",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Edit your Tella videos with an agent: cut mistakes, lay out clips, make Shorts, add titles and motion graphics, and plan launch and changelog videos.",
   "logo": "assets/logo-padded.png",
   "suggestedPrompts": [

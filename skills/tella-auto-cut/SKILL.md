@@ -1,6 +1,6 @@
 ---
 name: tella-auto-cut
-description: Tighten a Tella video in one pass through the Tella MCP. Cuts recording mistakes (false starts, retakes, repeated phrases, abandoned sentences), filler words and silent pauses, then cleans up the gaps and broken seams those cuts leave behind. Use when asked to auto cut, auto edit, clean up, or tighten a recording.
+description: Tighten a Tella video in one pass through the Tella MCP. Cuts recording mistakes (false starts, retakes, repeated phrases, abandoned sentences), filler words and silent pauses, then cleans up the gaps and broken seams those cuts leave behind. Use when asked to auto cut, auto edit, clean up, or tighten a recording. Not for removing only the recording mistakes while keeping fillers and pauses (use tella-remove-mistakes), or for layouts, graphics or a shorter social cut.
 ---
 
 # Auto cut a Tella video

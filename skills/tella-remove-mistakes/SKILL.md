@@ -1,6 +1,6 @@
 ---
 name: tella-remove-mistakes
-description: Find and remove recording mistakes (false starts, retakes, repeated phrases, abandoned sentences, technical interruptions) from a Tella video's transcript through the Tella MCP. Use when asked to remove mistakes, clean up retakes, or tighten a recording by cutting flubbed takes.
+description: Find and remove recording mistakes (false starts, retakes, repeated phrases, abandoned sentences, technical interruptions) from a Tella video's transcript through the Tella MCP. Use when asked to remove mistakes, clean up retakes, or tighten a recording by cutting flubbed takes. Not for also cutting filler words and silent pauses (tella-auto-cut) or for making a shorter cut of a video (tella-short).
 ---
 
 # Remove mistakes from a Tella video

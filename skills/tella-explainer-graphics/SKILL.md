@@ -1,6 +1,6 @@
 ---
 name: tella-explainer-graphics
-description: Turn an explanation in a Tella video into a diagram that builds itself as the speaker talks, through the Tella MCP, for processes, flows, architectures, comparisons, hierarchies, timelines and cycles, as Tella Motion b-roll or an overlay, with each part appearing as it is named. Use when asked for explainer graphics, an animated diagram, a visual for a concept, or b-roll that explains rather than decorates. Builds on tella-motion-design. Needs the Tella Motion tools, which are in beta and not available in every workspace.
+description: Turn an explanation in a Tella video into a diagram that builds itself as the speaker talks, through the Tella MCP, for processes, flows, architectures, comparisons, hierarchies, timelines and cycles, as Tella Motion b-roll or an overlay, with each part appearing as it is named. Use when asked for explainer graphics, an animated diagram, a visual for a concept, or b-roll that explains rather than decorates. Builds on tella-motion-design. Needs the Tella Motion tools, which are in beta and not available in every workspace. Not for numbers and charts (tella-data-callouts), redrawn product UI (tella-ui-redraw) or decorative b-roll.
 ---
 
 # Explainer graphics for a Tella video
